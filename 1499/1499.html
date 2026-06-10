@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaMaGo - 主婦聯盟三民站｜1499免費送到家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=600;700&family=Noto+Serif+TC:wght=600;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #5B8C40;
+            --dark-green: #3B5E2B;
+            --gold: #D4AF37;
+            --light-gold: #F4E8C1;
+            --accent-pink: #E88888;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: #F9F8F3;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 歐式奢華邊框 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 2px solid var(--gold);
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.5;
+        }
+
+        /* 導覽列 */
+        header {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .brand-zone { display: flex; align-items: center; gap: 15px; }
+
+        /* 位置 ① 樣式 */
+        .logo-slot-1 {
+            width: 75px;
+            height: 75px;
+            background: var(--white);
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .logo-slot-1 img { width: 100%; height: 100%; object-fit: contain; }
+
+        .nav-title { color: var(--white); font-size: 1.8rem; letter-spacing: 2px; }
+        .nav-title span { color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.4rem; display: block; }
+
+        /* 主視覺區 */
+        .hero {
+            position: relative;
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 位置 ② 樣式 */
+        .logo-slot-2-container {
+            margin: 0 auto 30px auto;
+            max-width: 340px;
+            padding: 15px;
+            background: var(--white);
+            border: 3px double var(--gold);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+        .logo-slot-2-container img { width: 100%; height: auto; display: block; }
+
+        /* Slogan */
+        .slogan-box { display: inline-block; margin-bottom: 20px; }
+        .slogan-sub { font-size: 1.5rem; color: var(--primary-green); letter-spacing: 4px; margin-bottom: 5px; }
+        .slogan-main { font-size: 3.5rem; color: var(--dark-green); font-weight: 900; letter-spacing: 3px; position: relative; padding: 0 20px; }
+        .slogan-main::before, .slogan-main::after { content: "✦"; color: var(--gold); font-size: 2rem; position: absolute; top: 50%; transform: translateY(-50%); }
+        .slogan-main::before { left: -15px; }
+        .slogan-main::after { right: -15px; }
+
+        .hero-desc { font-size: 1.3rem; max-width: 700px; margin: 20px auto 40px auto; color: #555; line-height: 1.8; }
+        .hero-desc strong { color: var(--dark-green); border-bottom: 2px solid var(--accent-pink); }
+
+        /* 按鈕 */
+        .cta-btn {
+            display: inline-block; padding: 20px 50px; font-size: 1.6rem; font-weight: bold; color: var(--white);
+            background: linear-gradient(135deg, var(--gold), #B38F23); text-decoration: none; border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); animation: pulse 2s infinite; border: 2px solid var(--white);
+        }
+
+        /* 特色區 */
+        .features { padding: 60px 20px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature-card { background: var(--white); padding: 40px 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-top: 5px solid var(--primary-green); }
+        .feature-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; }
+        .feature-card h3 { font-size: 1.6rem; color: var(--dark-green); margin-bottom: 15px; }
+        .feature-card p { font-size: 1.1rem; color: #666; line-height: 1.6; }
+
+        /* 連結區 */
+        .action-zone { background: linear-gradient(135deg, #f6f9f5, #f4eedf); padding: 60px 20px; text-align: center; border-top: 1px solid var(--light-gold); border-bottom: 1px solid var(--light-gold); }
+        .section-title { font-size: 2.2rem; color: var(--dark-green); margin-bottom: 40px; }
+        .section-title::after { content: ""; display: block; width: 80px; height: 3px; background: var(--gold); margin: 15px auto 0 auto; }
+        .grid-buttons { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+        .action-card { background: var(--white); border: 2px solid var(--light-gold); padding: 30px; border-radius: 12px; flex: 1; min-width: 280px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+        .action-card h4 { font-size: 1.4rem; color: var(--dark-green); margin-bottom: 15px; }
+        .action-card p { font-size: 1.1rem; color: #777; margin-bottom: 20px; }
+        .secondary-btn { display: inline-block; padding: 15px 35px; font-size: 1.2rem; color: var(--white); background-color: var(--primary-green); text-decoration: none; border-radius: 6px; font-weight: bold; width: 100%; }
+        .secondary-btn.map-btn { background-color: #c29d2b; }
+
+        /* 尾頁 */
+        footer { background-color: var(--dark-green); color: var(--white); padding: 40px 20px; text-align: center; border-top: 4px solid var(--gold); }
+        
+        /* 位置 ③ 樣式 */
+        .logo-slot-3-container {
+            margin: 0 auto 25px auto;
+            width: 130px;
+            height: 130px;
+            background: var(--white);
+            border-radius: 15px;
+            border: 3px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 10px;
+        }
+        .logo-slot-3-container img { width: 100%; height: 100%; object-fit: contain; }
+
+        footer p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 10px; }
+        .footer-address { font-size: 1.2rem; color: var(--light-gold); margin-top: 15px; }
+
+        /* 動畫 */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+
+        @media (max-width: 768px) {
+            .slogan-main { font-size: 2.3rem; }
+            .nav-title { font-size: 1.4rem; }
+            header { padding: 15px 20px; }
+            .cta-btn { width: 100%; text-align: center; font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-zone">
+            
+            <div class="logo-slot-1">
+                <img src="logo-leaf.png" alt="【位置①：請放葉子圈圈LOGO】">
+            </div>
+            
+            <h1 class="nav-title">MaMaGo <span>主婦聯盟三民站</span></h1>
+        </div>
+    </header>
+
+    <section class="hero">
+        
+        <div class="logo-slot-2-container">
+            <img src="logo-fubida.png" alt="【位置②：請放婦必達LOGO】">
+        </div>
+
+        <div class="slogan-box">
+            <p class="slogan-sub">精心為您 貼心到家</p>
+            <h2 class="slogan-main">1499免費送到家</h2>
+        </div>
+
+        <p class="hero-desc">
+            親愛的主婦朋友們，為了讓您輕鬆享用最健康、無毒的安心食材，主婦聯盟三民站特別推出<strong>滿額免運直送服務</strong>！不用提重物，新鮮蔬菜、原味好食材，由 MaMaGo 為您尊榮送達。
+        </p>
+
+        <a href="https://www.hucc-coop.tw/location/detail/1" target="_blank" class="cta-btn">
+            立即體驗免運服務 ✦ 點擊前往
+        </a>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <span class="feature-icon">🥬</span>
+            <h3>嚴選嚴格把關</h3>
+            <p>與主婦聯盟同步，只給家人最純淨、無農藥殘留的極品健康飲食，守護全家人的健康。</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">💎</span>
+            <h3>尊榮精緻服務</h3>
+            <p>打破傳統買菜的辛勞，全程保鮮配送。精緻包裝、優雅收貨，體現您的生活美學。</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🚗</span>
+            <h3>滿額免運省心</h3>
+            <p>只要消費滿 NT$1499，即享三民站專屬免費送到家服務，把時間留給更美好的生活。</p>
+        </div>
+    </section>
+
+    <section class="action-zone">
+        <h3 class="section-title">快速連結 貼心指引</h3>
+        <div class="grid-buttons">
+            <div class="action-card">
+                <div>
+                    <h4>主婦聯盟三民站 官網</h4>
+                    <p>瀏覽最新上架食材、社員專屬優惠與站所最新公告資訊。</p>
+                </div>
+                <a href="https://www.hucc-coop.tw/location/detail/1" target="_blank" class="secondary-btn">
+                    前往官方網站 ➔
+                </a>
+            </div>
+            <div class="action-card">
+                <div>
+                    <h4>三民站 Google 地圖</h4>
+                    <p>地址：臺中市南區福順里復興路二段102-5號。點擊立即導航或查看位置。</p>
+                </div>
+                <a href="https://maps.google.com/?q=402臺中市南區福順里復興路二段102-5號" target="_blank" class="secondary-btn map-btn">
+                    打開 Google 地圖 📍
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        
+        <div class="logo-slot-3-container">
+            <img src="logo-leaf.png" alt="【位置③：請放葉子圈圈LOGO】">
+        </div>
+        
+        <p>© 2026 MaMaGo ＆ 主婦聯盟三民站 聯合獻禮</p>
+        <p>注重健康飲食的首選夥伴</p>
+        <div class="footer-address">站所地址：402臺中市南區福順里復興路二段102-5號</div>
+    </footer>
+
+</body>
+</html>
